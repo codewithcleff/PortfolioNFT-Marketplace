@@ -28,7 +28,7 @@ contract Marketplace {
 
 
     
-    function listNFT(address nftAddress, uint256 tokenId, uint256 price) external returns (uint256)  {
+    function list(address nftAddress, uint256 tokenId, uint256 price) external returns (uint256)  {
         IERC721(nftAddress).transferFrom(msg.sender, address(this), tokenId); // transfer nft to marketplace
         listings[_nextListingId] = Listing(nftAddress, msg.sender, tokenId, price, true); // store listing
         emit ListingCreated(_nextListingId, msg.sender, tokenId, nftAddress, price); 
@@ -38,7 +38,7 @@ contract Marketplace {
         return listedId;                   // return current id
     }
 
-    function buyNFT(uint256 listingId) external payable {
+    function buy(uint256 listingId) external payable {
         Listing storage item = listings[listingId]; 
         require(item.active, "Listing not active"); // check if listing is active
         require(msg.value == item.price, "Incorrect amount"); // check if amount sent is equal to price of nft);

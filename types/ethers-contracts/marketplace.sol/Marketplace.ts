@@ -6,18 +6,18 @@ import type { TypedContractEvent, TypedDeferredTopicFilter, TypedEventLog, Typed
   
 
   export interface MarketplaceInterface extends Interface {
-    getFunction(nameOrSignature: "buyNFT" | "cancel" | "listNFT" | "listings"): FunctionFragment;
+    getFunction(nameOrSignature: "buy" | "cancel" | "list" | "listings"): FunctionFragment;
 
     getEvent(nameOrSignatureOrTopic: "Cancel" | "ListingCreated" | "Sale"): EventFragment;
 
-    encodeFunctionData(functionFragment: 'buyNFT', values: [BigNumberish]): string;
+    encodeFunctionData(functionFragment: 'buy', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'cancel', values: [BigNumberish]): string;
-encodeFunctionData(functionFragment: 'listNFT', values: [AddressLike, BigNumberish, BigNumberish]): string;
+encodeFunctionData(functionFragment: 'list', values: [AddressLike, BigNumberish, BigNumberish]): string;
 encodeFunctionData(functionFragment: 'listings', values: [BigNumberish]): string;
 
-    decodeFunctionResult(functionFragment: 'buyNFT', data: BytesLike): Result;
+    decodeFunctionResult(functionFragment: 'buy', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'cancel', data: BytesLike): Result;
-decodeFunctionResult(functionFragment: 'listNFT', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'list', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'listings', data: BytesLike): Result;
   }
 
@@ -92,7 +92,7 @@ decodeFunctionResult(functionFragment: 'listings', data: BytesLike): Result;
 
     
     
-    buyNFT: TypedContractMethod<
+    buy: TypedContractMethod<
       [listingId: BigNumberish, ],
       [void],
       'payable'
@@ -108,7 +108,7 @@ decodeFunctionResult(functionFragment: 'listings', data: BytesLike): Result;
     
 
     
-    listNFT: TypedContractMethod<
+    list: TypedContractMethod<
       [nftAddress: AddressLike, tokenId: BigNumberish, price: BigNumberish, ],
       [bigint],
       'nonpayable'
@@ -126,7 +126,7 @@ decodeFunctionResult(functionFragment: 'listings', data: BytesLike): Result;
 
     getFunction<T extends ContractMethod = ContractMethod>(key: string | FunctionFragment): T;
 
-    getFunction(nameOrSignature: 'buyNFT'): TypedContractMethod<
+    getFunction(nameOrSignature: 'buy'): TypedContractMethod<
       [listingId: BigNumberish, ],
       [void],
       'payable'
@@ -136,7 +136,7 @@ getFunction(nameOrSignature: 'cancel'): TypedContractMethod<
       [void],
       'nonpayable'
     >;
-getFunction(nameOrSignature: 'listNFT'): TypedContractMethod<
+getFunction(nameOrSignature: 'list'): TypedContractMethod<
       [nftAddress: AddressLike, tokenId: BigNumberish, price: BigNumberish, ],
       [bigint],
       'nonpayable'
